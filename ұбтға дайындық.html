@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ҰБТ Информатика Pro Дайындық Платформасы</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8, #2563eb);
+      color: #fff;
+      min-height: 100vh;
+    }
+    .container {
+      width: 92%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .hero {
+      text-align: center;
+      padding: 42px 24px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+      backdrop-filter: blur(8px);
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: 40px; margin-bottom: 14px; }
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #dbeafe;
+      max-width: 930px;
+      margin: 0 auto;
+    }
+    .top-actions, .quiz-controls, .result-actions, .back-row, .mode-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-primary { background: #facc15; color: #111827; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-green { background: #22c55e; color: #0f172a; }
+    .btn-red { background: #ef4444; color: white; }
+    .stats, .dashboard-grid, .grid-2, .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .stats { margin-bottom: 28px; }
+    .card, .stat-box {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+      backdrop-filter: blur(8px);
+    }
+    .stat-box { text-align: center; }
+    .stat-box h2 {
+      font-size: 30px;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 18px;
+      color: #fde68a;
+      text-align: center;
+    }
+    .topic-card h3 { font-size: 22px; margin-bottom: 10px; }
+    .topic-card p, .note, .small-text, .content-box p, .content-box li, .result-box p {
+      color: #e5eefc;
+      line-height: 1.75;
+    }
+    .topic-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .small-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      background: #60a5fa;
+      color: #0f172a;
+    }
+    .small-btn.alt { background: #facc15; }
+    .small-btn.green { background: #22c55e; }
+    .content-box h3 { font-size: 26px; margin-bottom: 14px; color: #fde68a; }
+    .content-box h4 { font-size: 20px; margin: 18px 0 8px; color: #bfdbfe; }
+    .content-box ul { padding-left: 22px; margin-top: 8px; }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+      color: #eff6ff;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #facc15);
+      transition: width 0.3s;
+    }
+    .question-box {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+    .answer-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .answer-btn:hover { background: rgba(255,255,255,0.15); }
+    .answer-btn.correct { background: rgba(34,197,94,0.28); border-color: #4ade80; }
+    .answer-btn.wrong { background: rgba(239,68,68,0.28); border-color: #f87171; }
+    .result-box { text-align: center; }
+    .result-box h3 { font-size: 30px; color: #fde68a; margin-bottom: 12px; }
+    .leaderboard-item, .dashboard-item, .challenge-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      align-items: center;
+    }
+    .rank {
+      color: #fde68a;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+    .dashboard-wide {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .bar-list { margin-top: 10px; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: #e5eefc;
+      font-size: 14px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444, #facc15, #22c55e);
+    }
+    .danger-box, .success-box {
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+    .danger-box { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.3); }
+    .success-box { background: rgba(34,197,94,0.16); border: 1px solid rgba(34,197,94,0.3); }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+    @media (max-width: 950px) {
+      .dashboard-wide, .grid-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 30px; }
+      .question-box { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="homeSection" class="section active">
+      <div class="hero">
+        <h1>ҰБТ Информатика Pro Дайындық Платформасы</h1>
+        <p>11-сынып оқушыларына арналған заманауи дайындық сайты. Мұнда информатика пәнінің негізгі бөлімдері бойынша теория, тест, game mode, daily challenge, рейтинг, әлсіз тақырыптарды анықтау және толық аналитика бар.</p>
+        <div class="top-actions">
+          <button class="btn btn-primary" onclick="showSection('topicsSection')">Теория және тест</button>
+          <button class="btn btn-secondary" onclick="showSection('dashboardSection'); renderDashboard();">Аналитика</button>
+          <button class="btn btn-green" onclick="startDailyChallenge()">Daily Challenge</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box"><h2>4</h2><p>Негізгі бөлім</p></div>
+        <div class="stat-box"><h2>20</h2><p>Тест сұрағы</p></div>
+        <div class="stat-box"><h2>TOP</h2><p>Leaderboard жүйесі</p></div>
+        <div class="stat-box"><h2>AI-like</h2><p>Weak Topic Detector</p></div>
+      </div>
+
+      <div class="dashboard-wide">
+        <div class="card">
+          <h2 class="section-title" style="text-align:left; font-size:24px; margin-bottom:14px;">Мүмкіндіктер</h2>
+          <div class="dashboard-cards">
+            <div class="dashboard-item"><span>Теориялық бөлімдер</span><strong>Иә</strong></div>
+            <div class="dashboard-item"><span>Әр бөлімге тест</span><strong>Иә</strong></div>
+            <div class="dashboard-item"><span>Game Mode</span><strong>Иә</strong></div>
+            <div class="dashboard-item"><span>Daily Challenge</span><strong>Иә</strong></div>
+            <div class="dashboard-item"><span>Topic Analytics</span><strong>Иә</strong></div>
+            <div class="dashboard-item"><span>Leaderboard</span><strong>Иә</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="text-align:left; font-size:24px; margin-bottom:14px;">TOP 5 Рейтинг</h2>
+          <div id="homeLeaderboard"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="topicsSection" class="section">
+      <h2 class="section-title">Теория және тест бөлімдері</h2>
+      <div class="grid-2">
+        <div class="card topic-card">
+          <h3>1. Санау жүйелері</h3>
+          <p>Екілік, сегіздік, ондық, оналтылық санау жүйелері және сандарды түрлендіру.</p>
+          <div class="topic-actions">
+            <button class="small-btn" onclick="openTheory('numberSystems')">Теория</button>
+            <button class="small-btn alt" onclick="prepareQuizStart('numberSystems','normal')">Тест</button>
+            <button class="small-btn green" onclick="prepareQuizStart('numberSystems','game')">Game Mode</button>
+          </div>
+        </div>
+
+        <div class="card topic-card">
+          <h3>2. HTML және CSS</h3>
+          <p>HTML тегтері, CSS қасиеттері, веб-бет құрылымы және дизайн негіздері.</p>
+          <div class="topic-actions">
+            <button class="small-btn" onclick="openTheory('htmlCss')">Теория</button>
+            <button class="small-btn alt" onclick="prepareQuizStart('htmlCss','normal')">Тест</button>
+            <button class="small-btn green" onclick="prepareQuizStart('htmlCss','game')">Game Mode</button>
+          </div>
+        </div>
+
+        <div class="card topic-card">
+          <h3>3. SQL және деректер базасы</h3>
+          <p>Кесте, өріс, жазба, SQL сұраныстары және мәліметтер базасымен жұмыс істеу.</p>
+          <div class="topic-actions">
+            <button class="small-btn" onclick="openTheory('sqlDb')">Теория</button>
+            <button class="small-btn alt" onclick="prepareQuizStart('sqlDb','normal')">Тест</button>
+            <button class="small-btn green" onclick="prepareQuizStart('sqlDb','game')">Game Mode</button>
+          </div>
+        </div>
+
+        <div class="card topic-card">
+          <h3>4. Python бағдарламалау тілі</h3>
+          <p>Айнымалылар, шарттар, циклдер, функциялар және Python синтаксисі.</p>
+          <div class="topic-actions">
+            <button class="small-btn" onclick="openTheory('python')">Теория</button>
+            <button class="small-btn alt" onclick="prepareQuizStart('python','normal')">Тест</button>
+            <button class="small-btn green" onclick="prepareQuizStart('python','game')">Game Mode</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card note" style="margin-top:18px;">
+        Әр бөлімде теория және тест бар. Game Mode режимінде таймер қосылады. Daily Challenge режимі күнделікті 5 аралас сұрақ береді.
+        <div class="back-row">
+          <button class="btn btn-secondary" onclick="showSection('homeSection'); renderHomeLeaderboard();">Басты бет</button>
+          <button class="btn btn-primary" onclick="showSection('dashboardSection'); renderDashboard();">Аналитика</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="theorySection" class="section">
+      <div class="card content-box" id="theoryContent"></div>
+    </section>
+
+    <section id="startSection" class="section">
+      <div class="card">
+        <h2 class="section-title">Тестті бастау</h2>
+        <p class="small-text">Оқушы аты-жөнін енгіз. Нәтиже рейтинг пен аналитикада сақталады.</p>
+        <input type="text" id="playerName" placeholder="Оқушының аты-жөні" />
+        <div class="mode-row">
+          <button class="btn btn-primary" onclick="beginQuiz()">Бастау</button>
+          <button class="btn btn-secondary" onclick="showSection('topicsSection')">Артқа</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizSection" class="section">
+      <div class="card">
+        <div class="quiz-top">
+          <div class="pill">Оқушы: <span id="quizPlayerName">-</span></div>
+          <div class="pill">Бөлім: <span id="quizTopicName">-</span></div>
+          <div class="pill">Сұрақ: <span id="currentQuestionNum">1</span> / <span id="totalQuestionNum">5</span></div>
+          <div class="pill">Ұпай: <span id="scoreValue">0</span></div>
+          <div class="pill" id="timerPill">Таймер: <span id="timeValue">-</span></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-box" id="questionText"></div>
+        <div class="answers" id="answersBox"></div>
+
+        <div class="quiz-controls">
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Келесі сұрақ</button>
+          <button class="btn btn-secondary" onclick="showSection('topicsSection')">Бөлімдер</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="section">
+      <div class="card result-box" id="resultContent"></div>
+    </section>
+
+    <section id="dashboardSection" class="section">
+      <h2 class="section-title">Оқушы аналитикасы және мұғалім панелі</h2>
+      <div class="dashboard-wide">
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:14px; color:#fde68a;">Әлсіз тақырыптарды анықтау</h3>
+            <div id="weakTopicBars" class="bar-list"></div>
+            <div id="weakTopicText"></div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3 style="margin-bottom:14px; color:#fde68a;">Жалпы статистика</h3>
+            <div id="generalStats"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:14px; color:#fde68a;">Leaderboard</h3>
+            <div id="fullLeaderboard"></div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h3 style="margin-bottom:14px; color:#fde68a;">Daily Challenge тарихы</h3>
+            <div id="challengeHistory"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="back-row">
+        <button class="btn btn-secondary" onclick="showSection('homeSection'); renderHomeLeaderboard();">Басты бет</button>
+        <button class="btn btn-primary" onclick="showSection('topicsSection')">Бөлімдер</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const theoryData = {
+      numberSystems: {
+        title: 'Санау жүйелері',
+        html: `
+          <h3>1. Санау жүйелері</h3>
+          <p>Санау жүйесі – сандарды жазу және көрсету тәсілі. Информатикада ең маңызды санау жүйелері: ондық, екілік, сегіздік және оналтылық жүйелер.</p>
+          <h4>Ондық санау жүйесі</h4>
+          <p>Бұл күнделікті өмірде қолданылатын жүйе. Оның негізі 10 болады және 0-ден 9-ға дейінгі цифрлар қолданылады.</p>
+          <h4>Екілік санау жүйесі</h4>
+          <p>Компьютерлер негізінен екілік жүйемен жұмыс істейді. Бұл жүйеде тек 0 және 1 цифрлары қолданылады.</p>
+          <ul><li>1010₂ = 10₁₀</li><li>1111₂ = 15₁₀</li></ul>
+          <h4>Сегіздік және оналтылық</h4>
+          <p>Сегіздік жүйенің негізі 8, ал оналтылық жүйенің негізі 16. Оналтылық жүйеде A–F таңбалары қолданылады.</p>
+          <h4>Ауыстыру тәсілдері</h4>
+          <ul><li>Ондықтан екілікке – 2-ге бөлу</li><li>Екіліктен ондыққа – разрядтық салмақ</li><li>Екіліктен оналтылыққа – 4 биттен топтау</li></ul>
+          <div class="back-row">
+            <button class="btn btn-primary" onclick="prepareQuizStart('numberSystems','normal')">Тест</button>
+            <button class="btn btn-green" onclick="prepareQuizStart('numberSystems','game')">Game Mode</button>
+            <button class="btn btn-secondary" onclick="showSection('topicsSection')">Артқа</button>
+          </div>`
+      },
+      htmlCss: {
+        title: 'HTML және CSS',
+        html: `
+          <h3>2. HTML және CSS</h3>
+          <p>HTML – веб-беттің құрылымын, ал CSS – оның сыртқы көрінісін жасайды.</p>
+          <h4>HTML</h4>
+          <ul><li>&lt;h1&gt; – тақырып</li><li>&lt;p&gt; – абзац</li><li>&lt;a&gt; – сілтеме</li><li>&lt;img&gt; – сурет</li></ul>
+          <h4>CSS</h4>
+          <ul><li>color – мәтін түсі</li><li>background – фон</li><li>font-size – өлшем</li><li>margin/padding – арақашықтық</li></ul>
+          <h4>Маңызы</h4>
+          <p>HTML мен CSS веб-технологияның негізі болып табылады. ҰБТ-да тегтер мен стиль қасиеттерінен сұрақтар келеді.</p>
+          <div class="back-row">
+            <button class="btn btn-primary" onclick="prepareQuizStart('htmlCss','normal')">Тест</button>
+            <button class="btn btn-green" onclick="prepareQuizStart('htmlCss','game')">Game Mode</button>
+            <button class="btn btn-secondary" onclick="showSection('topicsSection')">Артқа</button>
+          </div>`
+      },
+      sqlDb: {
+        title: 'SQL және деректер базасы',
+        html: `
+          <h3>3. SQL және деректер базасы</h3>
+          <p>Деректер базасы – мәліметтерді сақтайтын құрылым. SQL – сол мәліметтермен жұмыс істеуге арналған тіл.</p>
+          <h4>Негізгі ұғымдар</h4>
+          <ul><li>Кесте</li><li>Өріс</li><li>Жазба</li><li>Кілт</li></ul>
+          <h4>SQL командалары</h4>
+          <ul><li>SELECT – таңдау</li><li>INSERT – қосу</li><li>UPDATE – өзгерту</li><li>DELETE – өшіру</li></ul>
+          <h4>Маңызы</h4>
+          <p>SQL мектеп, банк, дүкен, медициналық жүйе сияқты көптеген салаларда қолданылады.</p>
+          <div class="back-row">
+            <button class="btn btn-primary" onclick="prepareQuizStart('sqlDb','normal')">Тест</button>
+            <button class="btn btn-green" onclick="prepareQuizStart('sqlDb','game')">Game Mode</button>
+            <button class="btn btn-secondary" onclick="showSection('topicsSection')">Артқа</button>
+          </div>`
+      },
+      python: {
+        title: 'Python бағдарламалау тілі',
+        html: `
+          <h3>4. Python бағдарламалау тілі</h3>
+          <p>Python – синтаксисі қарапайым әрі қуатты программалау тілі.</p>
+          <h4>Негізгілері</h4>
+          <ul><li>Айнымалылар</li><li>if/else шарттары</li><li>for/while циклдері</li><li>def функциясы</li></ul>
+          <h4>Мысалдар</h4>
+          <ul><li>x = 10</li><li>if x > 5:</li><li>for i in range(5):</li><li>def salem():</li></ul>
+          <h4>Маңызы</h4>
+          <p>Python арқылы алгоритмдік ойлау дамиды. ҰБТ-да шарттар, циклдер, айнымалылар жиі кездеседі.</p>
+          <div class="back-row">
+            <button class="btn btn-primary" onclick="prepareQuizStart('python','normal')">Тест</button>
+            <button class="btn btn-green" onclick="prepareQuizStart('python','game')">Game Mode</button>
+            <button class="btn btn-secondary" onclick="showSection('topicsSection')">Артқа</button>
+          </div>`
+      }
+    };
+
+    const quizzes = {
+      numberSystems: [
+        { question: 'Екілік санау жүйесінде қандай цифрлар қолданылады?', answers: ['0 және 1', '1-ден 8-ге дейін', '0-ден 9-ға дейін', 'A және B'], correct: 0 },
+        { question: 'Ондық санау жүйесінің негізі?', answers: ['2', '8', '10', '16'], correct: 2 },
+        { question: '1010₂ ондықта нешеге тең?', answers: ['8', '10', '12', '14'], correct: 1 },
+        { question: 'Оналтылықтағы A нені білдіреді?', answers: ['8', '9', '10', '15'], correct: 2 },
+        { question: 'Компьютер негізгі қай жүйемен жұмыс істейді?', answers: ['Ондық', 'Екілік', 'Сегіздік', 'Оналтылық'], correct: 1 }
+      ],
+      htmlCss: [
+        { question: 'HTML нені құрайды?', answers: ['Веб-бет құрылымын', 'Деректер қорын', 'Ойын логикасын', 'Тек суретті'], correct: 0 },
+        { question: 'CSS не үшін қажет?', answers: ['Безендіру үшін', 'Тек есептеу үшін', 'Тек сақтау үшін', 'SQL жазу үшін'], correct: 0 },
+        { question: '<p> тегі не үшін?', answers: ['Сурет', 'Абзац', 'Кесте', 'Батырма'], correct: 1 },
+        { question: 'color қасиеті нені өзгертеді?', answers: ['Фонды', 'Мәтін түсін', 'Өлшемді', 'Кестені'], correct: 1 },
+        { question: 'HTML + CSS не береді?', answers: ['Веб-сайт', 'Тек текст', 'Тек ойын', 'Тек база'], correct: 0 }
+      ],
+      sqlDb: [
+        { question: 'SQL не үшін қолданылады?', answers: ['Деректер базасымен жұмыс үшін', 'Тек сурет салу үшін', 'Тек видео үшін', 'Тек анимация үшін'], correct: 0 },
+        { question: 'Кестедегі баған қалай аталады?', answers: ['Жол', 'Өріс', 'Кілт', 'Жазба'], correct: 1 },
+        { question: 'SELECT командасы не істейді?', answers: ['Өшіреді', 'Өзгертіп жазады', 'Таңдайды', 'Қосады'], correct: 2 },
+        { question: 'Жаңа дерек қосу командасы?', answers: ['INSERT', 'DELETE', 'UPDATE', 'DROP'], correct: 0 },
+        { question: 'DELETE командасы не істейді?', answers: ['Таңдайды', 'Өшіреді', 'Қосады', 'Іздейді'], correct: 1 }
+      ],
+      python: [
+        { question: 'Python-да айнымалы мысалы?', answers: ['x = 5', 'int x;', 'var:x', 'x -> 5'], correct: 0 },
+        { question: 'Шартты оператор?', answers: ['for', 'if', 'def', 'print'], correct: 1 },
+        { question: 'Цикл операторының бірі?', answers: ['while', 'input', 'return', 'class'], correct: 0 },
+        { question: 'Функция қандай кілт сөзбен жазылады?', answers: ['function', 'def', 'func', 'void'], correct: 1 },
+        { question: 'Python немен танымал?', answers: ['Қарапайым синтаксисімен', 'Тек ойын үшін', 'Тек кесте үшін', 'Тек дизайн үшін'], correct: 0 }
+      ]
+    };
+
+    const topicOrder = ['numberSystems', 'htmlCss', 'sqlDb', 'python'];
+    const topicTitles = {
+      numberSystems: 'Санау жүйелері',
+      htmlCss: 'HTML және CSS',
+      sqlDb: 'SQL және деректер базасы',
+      python: 'Python бағдарламалау тілі'
+    };
+
+    let currentTopic = '';
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let currentMode = 'normal';
+    let currentPlayer = '';
+    let timer = 0;
+    let timerInterval = null;
+    let isDailyChallenge = false;
+    let answeredCorrectPerTopic = {};
+    let totalAskedPerTopic = {};
+
+    const leaderboard = JSON.parse(localStorage.getItem('ubtLeaderboard') || '[]');
+    const topicStats = JSON.parse(localStorage.getItem('ubtTopicStats') || '{}');
+    const challengeHistory = JSON.parse(localStorage.getItem('ubtChallengeHistory') || '[]');
+
+    function saveAll() {
+      localStorage.setItem('ubtLeaderboard', JSON.stringify(leaderboard));
+      localStorage.setItem('ubtTopicStats', JSON.stringify(topicStats));
+      localStorage.setItem('ubtChallengeHistory', JSON.stringify(challengeHistory));
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTheory(topicKey) {
+      document.getElementById('theoryContent').innerHTML = theoryData[topicKey].html;
+      showSection('theorySection');
+    }
+
+    function prepareQuizStart(topicKey, mode) {
+      currentTopic = topicKey;
+      currentMode = mode;
+      isDailyChallenge = false;
+      showSection('startSection');
+    }
+
+    function startDailyChallenge() {
+      currentTopic = 'daily';
+      currentMode = 'challenge';
+      isDailyChallenge = true;
+      showSection('startSection');
+    }
+
+    function beginQuiz() {
+      const name = document.getElementById('playerName').value.trim();
+      if (!name) {
+        alert('Оқушының атын енгіз.');
+        return;
+      }
+      currentPlayer = name;
+      currentIndex = 0;
+      score = 0;
+      answeredCorrectPerTopic = {};
+      totalAskedPerTopic = {};
+      document.getElementById('scoreValue').textContent = score;
+      document.getElementById('quizPlayerName').textContent = currentPlayer;
+
+      if (isDailyChallenge) {
+        currentQuiz = buildDailyChallengeQuestions();
+        document.getElementById('quizTopicName').textContent = 'Daily Challenge';
+      } else {
+        currentQuiz = quizzes[currentTopic].map(q => ({ ...q, topic: currentTopic }));
+        document.getElementById('quizTopicName').textContent = theoryData[currentTopic].title;
+      }
+
+      document.getElementById('totalQuestionNum').textContent = currentQuiz.length;
+      showSection('quizSection');
+      renderQuestion();
+    }
+
+    function buildDailyChallengeQuestions() {
+      const mixed = [];
+      topicOrder.forEach(topic => {
+        const arr = quizzes[topic];
+        const randomIndex = Math.floor(Math.random() * arr.length);
+        mixed.push({ ...arr[randomIndex], topic });
+      });
+      const extraTopic = topicOrder[Math.floor(Math.random() * topicOrder.length)];
+      const extraArr = quizzes[extraTopic];
+      const extraIndex = Math.floor(Math.random() * extraArr.length);
+      mixed.push({ ...extraArr[extraIndex], topic: extraTopic });
+      return mixed.sort(() => Math.random() - 0.5);
+    }
+
+    function renderQuestion() {
+      answered = false;
+      clearInterval(timerInterval);
+      const q = currentQuiz[currentIndex];
+      document.getElementById('currentQuestionNum').textContent = currentIndex + 1;
+      document.getElementById('questionText').textContent = q.question;
+      document.getElementById('nextBtn').disabled = true;
+      document.getElementById('progressBar').style.width = `${(currentIndex / currentQuiz.length) * 100}%`;
+
+      const answersBox = document.getElementById('answersBox');
+      answersBox.innerHTML = '';
+      q.answers.forEach((answer, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = answer;
+        btn.onclick = () => chooseAnswer(index, btn);
+        answersBox.appendChild(btn);
+      });
+
+      if (currentMode === 'game' || currentMode === 'challenge') {
+        timer = 10;
+        document.getElementById('timeValue').textContent = timer;
+        startTimer();
+      } else {
+        document.getElementById('timeValue').textContent = '—';
+      }
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timer--;
+        document.getElementById('timeValue').textContent = timer;
+        if (timer <= 0) {
+          clearInterval(timerInterval);
+          revealAnswerAuto();
+        }
+      }, 1000);
+    }
+
+    function chooseAnswer(index, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerInterval);
+
+      const q = currentQuiz[currentIndex];
+      const correctIndex = q.correct;
+      const buttons = document.querySelectorAll('.answer-btn');
+      const topic = q.topic || currentTopic;
+
+      totalAskedPerTopic[topic] = (totalAskedPerTopic[topic] || 0) + 1;
+
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === correctIndex) button.classList.add('correct');
+      });
+
+      if (index === correctIndex) {
+        score++;
+        answeredCorrectPerTopic[topic] = (answeredCorrectPerTopic[topic] || 0) + 1;
+        document.getElementById('scoreValue').textContent = score;
+      } else {
+        clickedBtn.classList.add('wrong');
+      }
+
+      document.getElementById('nextBtn').disabled = false;
+    }
+
+    function revealAnswerAuto() {
+      if (answered) return;
+      answered = true;
+      const q = currentQuiz[currentIndex];
+      const correctIndex = q.correct;
+      const buttons = document.querySelectorAll('.answer-btn');
+      const topic = q.topic || currentTopic;
+      totalAskedPerTopic[topic] = (totalAskedPerTopic[topic] || 0) + 1;
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === correctIndex) button.classList.add('correct');
+      });
+      document.getElementById('nextBtn').disabled = false;
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentQuiz.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function ensureTopicStats(topic) {
+      if (!topicStats[topic]) {
+        topicStats[topic] = { asked: 0, correct: 0 };
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('progressBar').style.width = '100%';
+      const total = currentQuiz.length;
+      const percent = Math.round((score / total) * 100);
+
+      Object.keys(totalAskedPerTopic).forEach(topic => {
+        ensureTopicStats(topic);
+        topicStats[topic].asked += totalAskedPerTopic[topic] || 0;
+        topicStats[topic].correct += answeredCorrectPerTopic[topic] || 0;
+      });
+
+      leaderboard.push({
+        name: currentPlayer,
+        topic: isDailyChallenge ? 'Daily Challenge' : topicTitles[currentTopic],
+        score,
+        total,
+        percent,
+        mode: currentMode,
+        date: new Date().toLocaleDateString('kk-KZ')
+      });
+      leaderboard.sort((a, b) => b.percent - a.percent || b.score - a.score);
+      if (leaderboard.length > 20) leaderboard.length = 20;
+
+      if (isDailyChallenge) {
+        challengeHistory.unshift({ name: currentPlayer, percent, score, total, date: new Date().toLocaleDateString('kk-KZ') });
+        if (challengeHistory.length > 10) challengeHistory.length = 10;
+      }
+
+      saveAll();
+
+      const weakTopic = detectWeakTopicFromCurrentRun();
+      let comment = '';
+      if (percent >= 80) comment = 'Өте жақсы нәтиже!';
+      else if (percent >= 50) comment = 'Жақсы, бірақ әлі де қайталау керек.';
+      else comment = 'Теорияны тағы бір қарап шыққаның дұрыс.';
+
+      document.getElementById('resultContent').innerHTML = `
+        <h3>Тест нәтижесі</h3>
+        <p><strong>Оқушы:</strong> ${currentPlayer}</p>
+        <p><strong>Бөлім:</strong> ${isDailyChallenge ? 'Daily Challenge' : topicTitles[currentTopic]}</p>
+        <p><strong>Режим:</strong> ${currentMode === 'game' ? 'Game Mode' : currentMode === 'challenge' ? 'Daily Challenge' : 'Қалыпты тест'}</p>
+        <p><strong>Дұрыс жауап:</strong> ${score} / ${total}</p>
+        <p><strong>Нәтиже:</strong> ${percent}%</p>
+        <p>${comment}</p>
+        ${weakTopic ? `<div class="danger-box"><strong>Әлсіз тақырып:</strong> ${topicTitles[weakTopic]} — осы бөлімді қайта қарау ұсынылады.</div>` : `<div class="success-box">Әлсіз тақырып анықталмады немесе нәтижең бірқалыпты.</div>`}
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="restartSameQuiz()">Қайта тапсыру</button>
+          <button class="btn btn-secondary" onclick="showSection('topicsSection')">Бөлімдер</button>
+          <button class="btn btn-green" onclick="showSection('dashboardSection'); renderDashboard();">Аналитика</button>
+          <button class="btn btn-secondary" onclick="showSection('homeSection'); renderHomeLeaderboard();">Басты бет</button>
+        </div>`;
+
+      renderHomeLeaderboard();
+      renderDashboard();
+      showSection('resultSection');
+    }
+
+    function restartSameQuiz() {
+      if (isDailyChallenge) startDailyChallenge();
+      else prepareQuizStart(currentTopic, currentMode);
+    }
+
+    function detectWeakTopicFromCurrentRun() {
+      let weakest = null;
+      let lowest = Infinity;
+      Object.keys(totalAskedPerTopic).forEach(topic => {
+        const asked = totalAskedPerTopic[topic] || 0;
+        if (!asked) return;
+        const correct = answeredCorrectPerTopic[topic] || 0;
+        const percent = (correct / asked) * 100;
+        if (percent < lowest) {
+          lowest = percent;
+          weakest = topic;
+        }
+      });
+      return lowest < 60 ? weakest : null;
+    }
+
+    function getTopicPercent(topic) {
+      ensureTopicStats(topic);
+      if (!topicStats[topic].asked) return 0;
+      return Math.round((topicStats[topic].correct / topicStats[topic].asked) * 100);
+    }
+
+    function renderHomeLeaderboard() {
+      const box = document.getElementById('homeLeaderboard');
+      if (!leaderboard.length) {
+        box.innerHTML = '<p class="small-text">Әзірге нәтиже жоқ. Алғашқы тестті тапсырып көр.</p>';
+        return;
+      }
+      box.innerHTML = leaderboard.slice(0, 5).map((item, index) => `
+        <div class="leaderboard-item">
+          <div><span class="rank">#${index + 1}</span>${item.name}</div>
+          <div><strong>${item.percent}%</strong></div>
+        </div>`).join('');
+    }
+
+    function renderDashboard() {
+      renderWeakTopics();
+      renderGeneralStats();
+      renderFullLeaderboard();
+      renderChallengeHistory();
+    }
+
+    function renderWeakTopics() {
+      const bars = document.getElementById('weakTopicBars');
+      const text = document.getElementById('weakTopicText');
+      bars.innerHTML = '';
+      let weakestTopic = null;
+      let lowest = Infinity;
+
+      topicOrder.forEach(topic => {
+        const percent = getTopicPercent(topic);
+        if (percent < lowest) {
+          lowest = percent;
+          weakestTopic = topic;
+        }
+        bars.innerHTML += `
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>${topicTitles[topic]}</span>
+              <span>${percent}%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${percent}%;"></div></div>
+          </div>`;
+      });
+
+      if (leaderboard.length === 0) {
+        text.innerHTML = '<p class="small-text">Тест тапсырылғаннан кейін мұнда әлсіз тақырыптар көрінеді.</p>';
+      } else if (lowest < 60) {
+        text.innerHTML = `<div class="danger-box"><strong>Weak Topic Detector:</strong> ең әлсіз бөлім — ${topicTitles[weakestTopic]} (${lowest}%). Осы бөлімнің теориясын қайта оқып, тестті тағы орындау керек.</div>`;
+      } else {
+        text.innerHTML = '<div class="success-box">Жалпы нәтиже жақсы. Әлсіз бөлім айқын байқалмайды.</div>';
+      }
+    }
+
+    function renderGeneralStats() {
+      const box = document.getElementById('generalStats');
+      if (!leaderboard.length) {
+        box.innerHTML = '<p class="small-text">Аналитика шығуы үшін кемінде бір нәтиже болуы керек.</p>';
+        return;
+      }
+      const totalAttempts = leaderboard.length;
+      const avgPercent = Math.round(leaderboard.reduce((sum, item) => sum + item.percent, 0) / totalAttempts);
+      const best = leaderboard[0];
+      const lowStudents = leaderboard.filter(item => item.percent < 50).length;
+      box.innerHTML = `
+        <div class="dashboard-item"><span>Жалпы тапсыру саны</span><strong>${totalAttempts}</strong></div>
+        <div class="dashboard-item"><span>Орташа нәтиже</span><strong>${avgPercent}%</strong></div>
+        <div class="dashboard-item"><span>Ең жоғары көрсеткіш</span><strong>${best.name} — ${best.percent}%</strong></div>
+        <div class="dashboard-item"><span>Қосымша дайындық қажет оқушылар</span><strong>${lowStudents}</strong></div>
+      `;
+    }
+
+    function renderFullLeaderboard() {
+      const box = document.getElementById('fullLeaderboard');
+      if (!leaderboard.length) {
+        box.innerHTML = '<p class="small-text">Рейтинг әлі бос.</p>';
+        return;
+      }
+      box.innerHTML = leaderboard.map((item, index) => `
+        <div class="leaderboard-item">
+          <div>
+            <span class="rank">#${index + 1}</span>${item.name}<br>
+            <span class="small-text">${item.topic} • ${item.mode}</span>
+          </div>
+          <div><strong>${item.percent}%</strong></div>
+        </div>`).join('');
+    }
+
+    function renderChallengeHistory() {
+      const box = document.getElementById('challengeHistory');
+      if (!challengeHistory.length) {
+        box.innerHTML = '<p class="small-text">Daily Challenge әлі орындалмады.</p>';
+        return;
+      }
+      box.innerHTML = challengeHistory.map(item => `
+        <div class="challenge-item">
+          <div>${item.name}<br><span class="small-text">${item.date}</span></div>
+          <div><strong>${item.score}/${item.total}</strong> • ${item.percent}%</div>
+        </div>`).join('');
+    }
+
+    renderHomeLeaderboard();
+  </script>
+</body>
+</html>
